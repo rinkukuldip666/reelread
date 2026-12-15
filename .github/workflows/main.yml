@@ -10,6 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip project
         run: unzip -q ReelRead*.zip
+      - name: Fix setRate clash
+        run: sed -i 's/fun setRate(r: Float)/@JvmName("updateRate") fun setRate(r: Float)/' ReelRead/app/src/main/java/com/reelread/app/Store.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
